@@ -42,7 +42,7 @@ const kendalXR = {
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/kendalxr/Walkback"><img src="https://raw.githubusercontent.com/kendalXR/Walkback/main/walkback-web/readme/portada.png" width="100%" alt="Walkback cover: a pixel-art Mars with a walk out and back, VIABLE, 64 % O2 left at home"></a>
+<a href="https://github.com/kendalxr/Walkback"><img src="assets/walkback.png" width="100%" alt="Walkback cover: a pixel-art Mars with a walk out and back, VIABLE, 64 % O2 left at home"></a>
 <h4>Walkback</h4>
 Walks on Mars: at every step it tells whether the astronaut can still make it back to the habitat. <b>NASA Space Apps 2026 — 1st place, Santa Cruz.</b>
 <br><br>
