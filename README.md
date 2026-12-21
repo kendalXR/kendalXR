@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:05090b,55:096167,100:33ccd7&height=220&section=header&text=KendalXR&fontSize=70&fontColor=e6f6f7&animation=fadeIn&fontAlignY=32&desc=XR%20Developer%20%C2%B7%20AI%20%C2%B7%20Robotics%20%C2%B7%20AWS&descAlignY=53&descSize=18" width="100%" alt="KendalXR — XR Developer · AI · Robotics · AWS">
+<img src="assets/banner.png" width="100%" alt="Daniel Lozano, KendalXR: mixed reality on Meta Quest 3 and AI on AWS. A pixel-art Earth and Mars on a starry background.">
 
 <a href="https://kendalxr.github.io"><img src="https://img.shields.io/badge/kendalxr.github.io-05090b?style=for-the-badge&logo=googlechrome&logoColor=33ccd7" alt="kendalxr.github.io"></a>
 <img src="https://img.shields.io/badge/Meta_Quest_3-05090b?style=for-the-badge&logo=meta&logoColor=33ccd7" alt="Meta Quest 3">
