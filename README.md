@@ -2,13 +2,6 @@
 
 <img src="assets/banner.png" width="100%" alt="Daniel Lozano, KendalXR: mixed reality on Meta Quest 3 and AI on AWS. A pixel-art Earth and Mars on a starry background.">
 
-<a href="https://kendalxr.github.io"><img src="https://img.shields.io/badge/kendalxr.github.io-05090b?style=for-the-badge&logo=googlechrome&logoColor=33ccd7" alt="kendalxr.github.io"></a>
-<img src="https://img.shields.io/badge/Meta_Quest_3-05090b?style=for-the-badge&logo=meta&logoColor=33ccd7" alt="Meta Quest 3">
-<img src="https://img.shields.io/badge/Learning_AWS_in_public-05090b?style=for-the-badge&logo=amazonwebservices&logoColor=33ccd7" alt="Learning AWS in public">
-<img src="https://img.shields.io/badge/Santa_Cruz-Bolivia-05090b?style=for-the-badge&labelColor=05090b&color=096167" alt="Santa Cruz, Bolivia">
-
-<br>
-
 <img src="https://komarev.com/ghpvc/?username=kendalxr&label=PROFILE+VIEWS&color=096167&style=flat-square" alt="Profile views">
 <img src="https://img.shields.io/github/followers/kendalxr?label=FOLLOWERS&style=flat-square&color=096167&labelColor=05090b" alt="Followers">
 
@@ -31,7 +24,7 @@ const kendalXR = {
   shipped:   [
     "Walkback — NASA Space Apps 2026 · 1st place, Santa Cruz",
     "LOTO XR — machine lockout training in mixed reality",
-    "Smart Silo — sensors + MR + local AI",
+    "Silo Seguro — smart silo: sensors + MR + local AI",
     "Tramitero — built with Kiro"
   ],
   learning:  ["AWS Cloud Practitioner", "Robotics with ESP32"],
@@ -49,14 +42,14 @@ const kendalXR = {
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/kendalxr/Walkback"><img src="https://kendalxr.github.io/img/walkback.jpg" width="100%" alt="Walkback"></a>
+<a href="https://github.com/kendalxr/Walkback"><img src="https://raw.githubusercontent.com/kendalXR/Walkback/main/walkback-web/readme/portada.png" width="100%" alt="Walkback cover: a pixel-art Mars with a walk out and back, VIABLE, 64 % O2 left at home"></a>
 <h4>Walkback</h4>
 Walks on Mars: at every step it tells whether the astronaut can still make it back to the habitat. <b>NASA Space Apps 2026 — 1st place, Santa Cruz.</b>
 <br><br>
 <a href="https://github.com/kendalxr/Walkback">Repo</a> · <a href="https://youtu.be/3ttjGnluXzw">Demo</a> · <a href="https://kendalxr.github.io/Walkback/">Web</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/kendalxr/LOTO"><img src="https://kendalxr.github.io/img/loto.jpg" width="100%" alt="LOTO XR"></a>
+<a href="https://github.com/kendalxr/LOTO"><img src="https://raw.githubusercontent.com/kendalXR/LOTO/main/docs/img/portada.png" width="100%" alt="LOTO XR cover: a 3D press and a padlock with the four lockout steps"></a>
 <h4>LOTO XR</h4>
 Lockout/tagout practice for machines in mixed reality: the teacher sees every attempt.
 <br><br>
@@ -65,8 +58,8 @@ Lockout/tagout practice for machines in mixed reality: the teacher sees every at
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/kendalxr/silo-seguro-ieee-upb"><img src="https://kendalxr.github.io/img/silo.jpg" width="100%" alt="Smart Silo"></a>
-<h4>Smart Silo</h4>
+<a href="https://github.com/kendalxr/silo-seguro-ieee-upb"><img src="https://raw.githubusercontent.com/kendalXR/silo-seguro-ieee-upb/main/docs/img/portada.png" width="100%" alt="Silo Seguro cover: the grain silo model with sensors and a Meta Quest 3 looking inside"></a>
+<h4>Silo Seguro · smart silo</h4>
 Decides when to ventilate, lets you see inside without going in, and stops if there is danger.
 <br><br>
 <a href="https://github.com/kendalxr/silo-seguro-ieee-upb">Repo</a> · <a href="https://kendalxr.github.io/silo-seguro-ieee-upb/">Web</a>
@@ -109,8 +102,8 @@ The right hour to apply pre-planting desiccant, using real data from the Viru Vi
   <img src="https://raw.githubusercontent.com/kendalxr/kendalXR/output/snake.svg" width="100%" alt="Snake eating my contribution graph">
 </picture>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:33ccd7,45:096167,100:05090b&height=140&section=footer&text=Stay%20calm%20and%20keep%20building&fontSize=22&fontColor=e6f6f7&animation=fadeIn&fontAlignY=72" width="100%" alt="Stay calm and keep building">
+<img src="assets/footer.png" width="100%" alt="A pixel-art Earth and Mars joined by a dotted route, and the line: Build it, measure it, publish it.">
 
 </div>
 
-<!-- README revisado: 2026-12-10 · usuario kendalxr, paleta de kendalxr.github.io -->
+<!-- README revisado: 2026-12-21 · banner y pie en pixel art (portadas.py), portadas nuevas en los proyectos -->
