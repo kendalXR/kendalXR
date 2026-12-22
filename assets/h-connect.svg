@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 38" width="36" height="38" role="img" aria-label="">
-<style>.sway{animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:translateX(calc(var(--x)*-1))}to{transform:translateX(var(--x))}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<defs><g id="i-link" transform="scale(1)translate(-12 -12)"><path d="M4 6h7v2H4zm0 10h7v2H4zM2 8h2v8H2zm18-2h-7v2h7zm0 10h-7v2h7zm2-8h-2v8h2zM7 11h10v2H7z"/></g></defs>
-<g transform="translate(18 12.5)"><g transform="translate(0 3.5)"><g class="sway" style="--x:4.2px" fill="#12555c"><use href="#i-link"/></g></g><g transform="translate(0 3)"><g class="sway" style="--x:3.6px" fill="#155e66"><use href="#i-link"/></g></g><g transform="translate(0 2.5)"><g class="sway" style="--x:3px" fill="#196870"><use href="#i-link"/></g></g><g transform="translate(0 2)"><g class="sway" style="--x:2.4px" fill="#1c717a"><use href="#i-link"/></g></g><g transform="translate(0 1.5)"><g class="sway" style="--x:1.8px" fill="#207b83"><use href="#i-link"/></g></g><g transform="translate(0 1)"><g class="sway" style="--x:1.2px" fill="#23848d"><use href="#i-link"/></g></g><g transform="translate(0 0.5)"><g class="sway" style="--x:0.6px" fill="#278e97"><use href="#i-link"/></g></g><g fill="#33ccd7"><use href="#i-link"/></g></g>
-</svg>
