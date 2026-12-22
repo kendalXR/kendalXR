@@ -207,10 +207,10 @@ for (const [id, icon, label] of [['web', 'web', 'Website'], ['linkedin', 'linked
 // ---------------------------------------------------------------- section icons
 // Pixel icons extruded and swinging. The cyan face keeps them visible on light GitHub too.
 for (const [id, icon] of [['about', 'user'], ['projects', 'gamepad'], ['stack', 'cpu'], ['stats', 'chart'], ['connect', 'link']]) {
-  const doc = new Doc(36, 32, ''), D = 7;
+  const doc = new Doc(36, 38, ''), D = 7;
   doc.style(`.sway{animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:translateX(calc(var(--x)*-1))}to{transform:translateX(var(--x))}}`);
   const use = `<use href="#${doc.icon(icon)}"/>`;
-  doc.add(`<g transform="translate(18 14)">${Array.from({ length: D }, (_, i) => D - i).map(i => `<g transform="translate(0 ${f2(i * .5)})"><g class="sway" style="--x:${f2(i * .6)}px" fill="${mix(C.front, C.side, i / D)}">${use}</g></g>`).join('')}<g fill="${C.deep}">${use}</g></g>`);
+  doc.add(`<g transform="translate(18 12.5)">${Array.from({ length: D }, (_, i) => D - i).map(i => `<g transform="translate(0 ${f2(i * .5)})"><g class="sway" style="--x:${f2(i * .6)}px" fill="${mix(C.front, C.side, i / D)}">${use}</g></g>`).join('')}<g fill="${C.deep}">${use}</g></g>`);
   save(`h-${id}`, doc);
 }
 

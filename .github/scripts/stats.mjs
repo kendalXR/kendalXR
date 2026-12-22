@@ -36,7 +36,8 @@ const fmt = n => n >= 10000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : 
 const date = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const plural = (n, word) => `${fmt(n)} ${word}${n === 1 ? '' : 's'}`;
 const save = (name, doc) => writeFileSync(new URL(`../../assets/${name}.svg`, import.meta.url), String(doc));
-const RISE = '@keyframes rise{from{opacity:0;transform:translateY(10px)}}';
+// Entrances move but never hide: browsers hold an off-screen image on its first frame.
+const RISE = '@keyframes rise{from{transform:translateY(8px)}}';
 
 // ---- stats card ----
 {
@@ -93,12 +94,12 @@ let current = 0;
 for (let i = days.length - 1 - (days.at(-1).contributionCount ? 0 : 1); i >= 0 && days[i].contributionCount; i--) current++;
 const best = days.reduce((a, d) => d.contributionCount > a.contributionCount ? d : a);
 {
-  const W = 880, H = 404, N = weeks.length, TALL = 6.4;
+  const W = 880, H = 416, N = weeks.length, TALL = 5.6;
   const doc = new Doc(W, H, `Contribution skyline, last 12 months: ${plural(total, 'contribution')}. Current streak ${plural(current, 'day')}, longest ${plural(longest, 'day')}. Best day ${date(best.date)} with ${fmt(best.contributionCount)}.`);
-  const cam = camera({ yaw: -18, pitch: 34, scale: 15, ox: 27, oy: 246 }), { P } = cam;
+  const cam = camera({ yaw: -18, pitch: 34, scale: 15, ox: 27, oy: 258 }), { P } = cam;
   const height = n => .35 + Math.sqrt(n / Math.max(1, best.contributionCount)) * TALL;
   const tone = t => ({ top: mix('#2a97a1', '#e6fdff', t), front: mix('#0f4a51', '#4fc3cd', t), side: mix('#082a2f', '#1c7780', t) });
-  doc.style(`.in{animation:rise .8s ease-out backwards}@keyframes rise{from{opacity:0;transform:translateY(26px)}}`,
+  doc.style(`.in{animation:rise .8s ease-out backwards}@keyframes rise{from{transform:translateY(14px)}}`,
     `.beam{animation:beam 2.4s ease-in-out infinite}@keyframes beam{50%{stroke-opacity:.15}}`);
   doc.add(card(W, H), cam.box(-.4, -.4, -.5, N + .7, 10.7, .5, { top: '#04090a', front: '#071213', side: '#050c0d', attrs: ` stroke="${C.cyan}" stroke-opacity=".25" stroke-width=".8"` }));
 
@@ -113,10 +114,12 @@ const best = days.reduce((a, d) => d.contributionCount > a.contributionCount ? d
 
   // Beacon over today, tall enough to clear every tower around it, and a label on the best day.
   const last = days.at(-1), roof = (d, x) => P(x + S / 2, weekday(d) + S / 2, d.contributionCount ? height(d.contributionCount) : 0);
-  const today = roof(last, N - 1), clear = Math.min(...weeks.slice(-4).flatMap((w, i) => w.contributionDays.map(d => roof(d, N - 4 + i)[1])), today[1]) - 20;
+  const today = roof(last, N - 1), clear = Math.min(...weeks.slice(-4).flatMap((w, i) => w.contributionDays.map(d => roof(d, N - 4 + i)[1])), today[1]) - 12;
   doc.add(`<path class="beam" d="M${f1(today[0])} ${f1(today[1])}V${f1(clear)}" stroke="${C.ink}" stroke-width="1.5"/>`, doc.text('today', Math.min(today[0], W - 40), clear - 7, { size: 13.5, anchor: 'middle' }));
   const bx = weeks.findIndex(w => w.contributionDays.includes(best)), peak = roof(best, bx);
-  if (best.contributionCount && bx < N - 5) doc.add(doc.text(fmt(best.contributionCount), peak[0], peak[1] - 9, { font: 'b7', size: 14, anchor: 'middle' }));
+  const peakLabel = attrs => doc.text(fmt(best.contributionCount), peak[0], peak[1] - 10, { font: 'b7', size: 15, anchor: 'middle', attrs });
+  // Black outline first, so the number stays readable over the towers behind it.
+  if (best.contributionCount && bx < N - 2) doc.add(peakLabel('stroke="#000" stroke-width="420" stroke-linejoin="round"'), peakLabel(''));
 
   // Months, painted on the ground in front of the towers.
   let shown = -9;
@@ -140,8 +143,8 @@ const best = days.reduce((a, d) => d.contributionCount > a.contributionCount ? d
     doc.text('contributions in the last 12 months', 26, 96, { size: 16, fill: '#d5e3e5' }),
     doc.text('Tower height follows a square-root scale', 26, 117, { size: 13, fill: C.dim }));
   [[fmt(current), 'Current streak', 'days'], [fmt(longest), 'Longest streak', 'days'], [fmt(best.contributionCount), 'Best day', date(best.date)]].forEach(([n, label, unit], i) => {
-    const x = 548 + i * 112;
-    doc.add(doc.text(n, x, 350, { font: 'b7', size: 30 }), doc.text(unit, x + doc.width(n, { font: 'b7', size: 30 }) + 6, 350, { size: 14, fill: C.dim }), doc.text(label, x, 374, { size: 14, fill: C.dim }));
+    const x = 532 + i * 114;
+    doc.add(doc.text(n, x, 362, { font: 'b7', size: 30 }), doc.text(unit, x + doc.width(n, { font: 'b7', size: 30 }) + 6, 362, { size: 14, fill: C.dim }), doc.text(label, x, 386, { size: 14, fill: C.dim }));
   });
   save('skyline', doc);
 }

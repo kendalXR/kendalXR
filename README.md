@@ -7,7 +7,7 @@
 
 </div>
 
-### <img src="assets/h-about.svg" height="28" align="center" alt=""> About me
+### <img src="assets/h-about.svg" height="32" align="center" alt=""> About me
 
 ```js
 const kendalXR = {
@@ -33,7 +33,7 @@ const kendalXR = {
 
 <img src="assets/principles.svg" width="100%" alt="How I work: built in public, failures published, measured and reproducible">
 
-### <img src="assets/h-projects.svg" height="28" align="center" alt=""> Projects
+### <img src="assets/h-projects.svg" height="32" align="center" alt=""> Projects
 
 <table>
 <tr>
@@ -70,18 +70,18 @@ The right hour to apply pre-planting desiccant, using real data from the Viru Vi
 </tr>
 </table>
 
-### <img src="assets/h-stack.svg" height="28" align="center" alt=""> Tech stack
+### <img src="assets/h-stack.svg" height="32" align="center" alt=""> Tech stack
 
 <img src="assets/stack.svg" width="100%" alt="Stack, as isometric 3D keys: Unity 6, Meta XR SDK, Meta Quest 3, Blender · Claude Code, Kiro, OpenCV, llama.cpp · AWS, Docker, GitHub Actions, GitHub Pages · ESP32, Arduino, sensors · C#, Python, TypeScript">
 
-### <img src="assets/h-stats.svg" height="28" align="center" alt=""> GitHub analytics
+### <img src="assets/h-stats.svg" height="32" align="center" alt=""> GitHub analytics
 
 <img src="assets/stats.svg" width="49%" alt="GitHub stats">
 <img src="assets/langs.svg" width="49%" alt="Top languages">
 
 <img src="assets/skyline.svg" width="100%" alt="3D skyline of my contributions over the last 12 months, one tower per day, with current streak, longest streak and best day. A small rover drives along the edge.">
 
-### <img src="assets/h-connect.svg" height="28" align="center" alt=""> Let's connect
+### <img src="assets/h-connect.svg" height="32" align="center" alt=""> Let's connect
 
 <a href="https://kendalxr.github.io"><img src="assets/btn-web.svg" height="48" alt="Website"></a>
 <a href="https://linkedin.com/in/danielvr-dev"><img src="assets/btn-linkedin.svg" height="48" alt="LinkedIn"></a>
