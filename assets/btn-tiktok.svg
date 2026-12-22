@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 40" width="150" height="40" role="img" aria-label="TikTok">
-  <style>
-    .t { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
-    .edge { animation: edge 3s ease-in-out 1.5s infinite; }
-    @keyframes edge { 50% { stroke-opacity: .9 } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
-  </style>
-  <rect x="1" y="1" width="148" height="38" rx="19" fill="#05090b"/>
-  <rect class="edge" x="1" y="1" width="148" height="38" rx="19" fill="none" stroke="#33ccd7" stroke-opacity=".4" stroke-width="1.5"/>
-  <path d="M28 10 v13.5 a4.5 4.5 0 1 1 -4.5 -4.5 M28 10 c0.8 3.2 3 5 6 5.2" fill="none" stroke="#33ccd7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="46" y="25" class="t" font-size="13" font-weight="600" fill="#e6f6f7" letter-spacing="1">TikTok</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 52" width="116" height="52" role="img" aria-label="TikTok">
+<style>
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><g id="i-tiktok" transform="scale(1)translate(-12 -12)"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g><path id="b7-2c" d="M544-700Q549-700 553-697Q556-693 556-688L556-688L556-590Q556-585 553-582Q549-578 544-578L544-578L365-578Q360-578 360-573L360-573L360-12Q360-7 357-4Q353 0 348 0L348 0L231 0Q226 0 223-4Q219-7 219-12L219-12L219-573Q219-578 214-578L214-578L40-578Q35-578 32-582Q28-585 28-590L28-590L28-688Q28-693 32-697Q35-700 40-700L40-700L544-700Z"/><path id="b7-2x" d="M128-572Q94-572 72-595Q49-617 49-651L49-651Q49-686 71-708Q93-730 128-730L128-730Q163-730 185-708Q207-686 207-651L207-651Q207-617 185-595Q162-572 128-572L128-572ZM68 0Q63 0 60-4Q56-7 56-12L56-12L56-503Q56-508 60-512Q63-515 68-515L68-515L185-515Q190-515 194-512Q197-508 197-503L197-503L197-12Q197-7 194-4Q190 0 185 0L185 0L68 0Z"/><path id="b7-2z" d="M64 0Q59 0 56-4Q52-7 52-12L52-12L52-688Q52-693 56-697Q59-700 64-700L64-700L181-700Q186-700 190-697Q193-693 193-688L193-688L193-351Q193-348 195-348Q197-347 199-349L199-349L335-507Q342-514 350-514L350-514L483-514Q493-514 493-507L493-507Q493-504 490-499L490-499L363-338Q361-334 362-331L362-331L511-14Q513-10 513-8L513-8Q513 0 502 0L502 0L379 0Q369 0 365-9L365-9L266-243Q265-245 263-246Q260-246 259-244L259-244L195-164Q193-160 193-158L193-158L193-12Q193-7 190-4Q186 0 181 0L181 0L64 0Z"/><path id="b7-33" d="M279 8Q195 8 135-36Q75-80 53-156L53-156Q39-203 39-258L39-258Q39-317 53-364L53-364Q76-438 136-480Q196-522 280-522L280-522Q362-522 420-481Q478-439 502-365L502-365Q518-315 518-260L518-260Q518-206 504-159L504-159Q482-81 423-37Q363 8 279 8L279 8ZM279-113Q312-113 335-133Q358-153 368-188L368-188Q376-220 376-258L376-258Q376-300 368-329L368-329Q357-363 334-382Q311-401 278-401L278-401Q244-401 222-382Q199-363 189-329L189-329Q181-305 181-258L181-258Q181-213 188-188L188-188Q198-153 222-133Q245-113 279-113L279-113Z"/></defs>
+<rect x="1" y="8" width="114" height="43" rx="11" fill="#12555c"/>
+<rect x="1" y="7" width="114" height="43" rx="11" fill="#155e66"/>
+<rect x="1" y="6" width="114" height="43" rx="11" fill="#196870"/>
+<rect x="1" y="5" width="114" height="43" rx="11" fill="#1c717a"/>
+<rect x="1" y="4" width="114" height="43" rx="11" fill="#207b83"/>
+<rect x="1" y="3" width="114" height="43" rx="11" fill="#23848d"/>
+<rect x="1" y="2" width="114" height="43" rx="11" fill="#278e97"/>
+<rect x="1" y="1" width="114" height="43" rx="11" fill="#000000" stroke="#7fe0e8" stroke-width="1.5"/>
+<g transform="translate(28 22.5)"><g fill="#12555c" transform="translate(1.8 1.8)"><use href="#i-tiktok" transform="scale(.8)"/></g><g fill="#1e767f" transform="translate(1.2 1.2)"><use href="#i-tiktok" transform="scale(.8)"/></g><g fill="#2a97a1" transform="translate(0.6 0.6)"><use href="#i-tiktok" transform="scale(.8)"/></g><g fill="#7fe0e8"><use href="#i-tiktok" transform="scale(.8)"/></g></g>
+<g fill="#ffffff" transform="translate(48 28.5)scale(0.017)"><use href="#b7-2c"/><use href="#b7-2x" x="585"/><use href="#b7-2z" x="840"/><use href="#b7-2c" x="1373"/><use href="#b7-33" x="1874"/><use href="#b7-2z" x="2431"/></g>
 </svg>

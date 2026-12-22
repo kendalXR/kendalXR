@@ -1,17 +1,13 @@
 <div align="center">
 
-<img src="assets/banner.png" width="100%" alt="Daniel Lozano, KendalXR: mixed reality on Meta Quest 3 and AI on AWS. A pixel-art Earth and Mars on a starry background.">
+<img src="assets/hero.svg" width="100%" alt="Daniel Lozano, KendalXR: mixed reality on Meta Quest 3 and AI on AWS. A pixel-art Earth turns in 3D with its moon in orbit; Santa Cruz, Bolivia, is lit, and Mars waits in the distance.">
 
-<img src="https://komarev.com/ghpvc/?username=kendalxr&label=PROFILE+VIEWS&color=096167&style=flat-square" alt="Profile views">
-<img src="https://img.shields.io/github/followers/kendalxr?label=FOLLOWERS&style=flat-square&color=096167&labelColor=05090b" alt="Followers">
-
-<br><br>
-
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3200&pause=1000&color=33CCD7&center=true&vCenter=true&width=800&lines=%F0%9F%A5%BD+Mixed+reality+for+Meta+Quest+3;%F0%9F%A4%96+AI+that+works+next+to+you;%E2%98%81%EF%B8%8F+Learning+AWS+in+public;%F0%9F%AA%90+From+Bolivia+to+Mars" alt="Mixed reality for Meta Quest 3 · AI that works next to you · Learning AWS in public · From Bolivia to Mars">
+<img src="https://komarev.com/ghpvc/?username=kendalxr&label=PROFILE+VIEWS&color=12555c&style=flat-square" alt="Profile views">
+<img src="https://img.shields.io/github/followers/kendalxr?label=FOLLOWERS&style=flat-square&color=12555c&labelColor=000000" alt="Followers">
 
 </div>
 
-### 🌟 About me
+### <img src="assets/h-about.svg" height="28" align="center" alt=""> About me
 
 ```js
 const kendalXR = {
@@ -37,7 +33,7 @@ const kendalXR = {
 
 <img src="assets/principles.svg" width="100%" alt="How I work: built in public, failures published, measured and reproducible">
 
-### 🚀 Projects
+### <img src="assets/h-projects.svg" height="28" align="center" alt=""> Projects
 
 <table>
 <tr>
@@ -74,26 +70,24 @@ The right hour to apply pre-planting desiccant, using real data from the Viru Vi
 </tr>
 </table>
 
-### 🛠️ Tech stack
+### <img src="assets/h-stack.svg" height="28" align="center" alt=""> Tech stack
 
-<img src="assets/stack.svg" width="100%" alt="Stack: Unity 6, Meta XR SDK, Meta Quest 3, Blender · Claude Code, Kiro, OpenCV, llama.cpp · AWS, Docker, GitHub Actions, GitHub Pages · ESP32, Arduino, sensors · C#, Python, TypeScript">
+<img src="assets/stack.svg" width="100%" alt="Stack, as isometric 3D keys: Unity 6, Meta XR SDK, Meta Quest 3, Blender · Claude Code, Kiro, OpenCV, llama.cpp · AWS, Docker, GitHub Actions, GitHub Pages · ESP32, Arduino, sensors · C#, Python, TypeScript">
 
-### 📊 GitHub analytics
+### <img src="assets/h-stats.svg" height="28" align="center" alt=""> GitHub analytics
 
 <img src="assets/stats.svg" width="49%" alt="GitHub stats">
 <img src="assets/langs.svg" width="49%" alt="Top languages">
 
-<img src="assets/activity.svg" width="98%" alt="Contribution activity, last 31 days">
+<img src="assets/skyline.svg" width="100%" alt="3D skyline of my contributions over the last 12 months, one tower per day, with current streak, longest streak and best day. A small rover drives along the edge.">
 
-<img src="https://streak-stats.demolab.com?user=kendalxr&hide_border=true&background=05090B&stroke=33ccd7&ring=33ccd7&fire=33ccd7&currStreakNum=e6f6f7&currStreakLabel=33ccd7&sideNums=e6f6f7&sideLabels=8fb9bc&dates=8fb9bc" width="70%" alt="Contribution streak">
+### <img src="assets/h-connect.svg" height="28" align="center" alt=""> Let's connect
 
-### 🤝 Let's connect
-
-<a href="https://kendalxr.github.io"><img src="assets/btn-web.svg" height="40" alt="Website"></a>
-<a href="https://linkedin.com/in/danielvr-dev"><img src="assets/btn-linkedin.svg" height="40" alt="LinkedIn"></a>
-<a href="https://instagram.com/kendalxr.dev"><img src="assets/btn-instagram.svg" height="40" alt="Instagram"></a>
-<a href="https://www.tiktok.com/@kendalxr.dev"><img src="assets/btn-tiktok.svg" height="40" alt="TikTok"></a>
-<a href="https://youtu.be/HYLDNIek2nM"><img src="assets/btn-youtube.svg" height="40" alt="Demo reel"></a>
+<a href="https://kendalxr.github.io"><img src="assets/btn-web.svg" height="48" alt="Website"></a>
+<a href="https://linkedin.com/in/danielvr-dev"><img src="assets/btn-linkedin.svg" height="48" alt="LinkedIn"></a>
+<a href="https://instagram.com/kendalxr.dev"><img src="assets/btn-instagram.svg" height="48" alt="Instagram"></a>
+<a href="https://www.tiktok.com/@kendalxr.dev"><img src="assets/btn-tiktok.svg" height="48" alt="TikTok"></a>
+<a href="https://youtu.be/HYLDNIek2nM"><img src="assets/btn-youtube.svg" height="48" alt="Demo reel"></a>
 
 <br><br>
 
@@ -102,8 +96,8 @@ The right hour to apply pre-planting desiccant, using real data from the Viru Vi
   <img src="https://raw.githubusercontent.com/kendalxr/kendalXR/output/snake.svg" width="100%" alt="Snake eating my contribution graph">
 </picture>
 
-<img src="assets/footer.png" width="100%" alt="A pixel-art Earth and Mars joined by a dotted route, and the line: Build it, measure it, publish it.">
+<img src="assets/footer.svg" width="100%" alt="A pixel-art Earth and Mars joined by a dotted route, and the line: Build it, measure it, publish it.">
 
 </div>
 
-<!-- README revisado: 2026-12-21 · banner y pie en pixel art (portadas.py), portadas nuevas en los proyectos -->
+<!-- Theme source and rebuild steps: theme/README.md -->

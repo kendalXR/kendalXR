@@ -1,6 +1,7 @@
-// Builds assets/stats.svg and assets/langs.svg from the GitHub GraphQL API.
+// Builds the cards with live numbers (stats, langs, skyline) from the GitHub GraphQL API.
 // Runs daily in .github/workflows/stats.yml; no dependencies (Node 20+).
 import { writeFileSync } from 'node:fs';
+import { C, Doc, camera, card, extrude, f1, f2, mix, poly } from '../../theme/lib.mjs';
 
 const login = process.env.GH_LOGIN || 'kendalxr';
 const token = process.env.GITHUB_TOKEN;
@@ -16,7 +17,7 @@ const query = `query($login: String!) {
     }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       totalCount
-      nodes { stargazerCount languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } } }
+      nodes { stargazerCount languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } } }
     }
   }
 }`;
@@ -31,133 +32,118 @@ if (!json.data?.user) { console.error(JSON.stringify(json.errors || json)); proc
 const u = json.data.user;
 const c = u.contributionsCollection;
 
-// Language colors too dark to read on the black card get a lighter stand-in.
-const readable = hex => {
-  const h = (hex || '#33ccd7').replace('#', '');
-  const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.25 ? '#8aa6a9' : '#' + h;
-};
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fmt = n => n >= 10000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : n.toLocaleString('en-US');
-
-const style = `
-    .t { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
-    .m { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
-    .in { opacity: 0; animation: in .7s ease-out forwards; }
-    @keyframes in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; stroke-dasharray: none !important } }`;
+const date = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const plural = (n, word) => `${fmt(n)} ${word}${n === 1 ? '' : 's'}`;
+const save = (name, doc) => writeFileSync(new URL(`../../assets/${name}.svg`, import.meta.url), String(doc));
+const RISE = '@keyframes rise{from{opacity:0;transform:translateY(10px)}}';
 
 // ---- stats card ----
-const total = c.contributionCalendar.totalContributions;
-const stars = u.repositories.nodes.reduce((a, r) => a + r.stargazerCount, 0);
-const items = [
-  ['Commits', c.totalCommitContributions + c.restrictedContributionsCount],
-  ['Pull requests', c.totalPullRequestContributions],
-  ['Issues', c.totalIssueContributions],
-  ['Public repos', u.repositories.totalCount],
-  ['Stars', stars],
-  ['Followers', u.followers.totalCount],
-];
-const rows = items.map(([k, v], i) => {
-  const x = 190 + (i % 2) * 120, y = 62 + Math.floor(i / 2) * 50;
-  return `<g class="in" style="animation-delay:${0.3 + i * 0.12}s">
-      <text x="${x}" y="${y}" class="m" font-size="22" font-weight="700" fill="#ffffff">${fmt(v)}</text>
-      <text x="${x}" y="${y + 17}" class="t" font-size="11" fill="#8fb9bc">${k}</text></g>`;
-}).join('\n    ');
-
-const stats = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 190" width="430" height="190" role="img" aria-label="GitHub stats: ${total} contributions in the last year">
-  <style>${style}
-    .ring { stroke-dasharray: 0 302; animation: ring 1.6s ease-out .2s forwards; }
-    @keyframes ring { to { stroke-dasharray: 302 302 } }
-    .spin { transform-origin: 90px 100px; animation: spin 10s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg) } }
-  </style>
-  <rect x=".5" y=".5" width="429" height="189" rx="16" fill="#05090b" stroke="#33ccd7" stroke-opacity=".3"/>
-  <text x="24" y="30" class="m" font-size="11" fill="#33ccd7" letter-spacing="2">GITHUB · LAST 12 MONTHS</text>
-  <circle cx="90" cy="100" r="48" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="8"/>
-  <circle class="ring" cx="90" cy="100" r="48" fill="none" stroke="#33ccd7" stroke-width="8" stroke-linecap="round" transform="rotate(-90 90 100)"/>
-  <g class="spin"><circle cx="90" cy="48" r="4" fill="#e6f6f7"/></g>
-  <text x="90" y="104" text-anchor="middle" class="m" font-size="24" font-weight="700" fill="#ffffff">${fmt(total)}</text>
-  <text x="90" y="122" text-anchor="middle" class="t" font-size="11" fill="#8fb9bc">contributions</text>
-    ${rows}
-</svg>
-`;
-
-// ---- languages card ----
-const bytes = new Map();
-for (const r of u.repositories.nodes) for (const e of r.languages.edges) {
-  const cur = bytes.get(e.node.name) || { size: 0, color: readable(e.node.color) };
-  cur.size += e.size; bytes.set(e.node.name, cur);
+{
+  const items = [
+    ['Commits', c.totalCommitContributions + c.restrictedContributionsCount],
+    ['Pull requests', c.totalPullRequestContributions],
+    ['Issues', c.totalIssueContributions],
+    ['Public repos', u.repositories.totalCount],
+    ['Stars', u.repositories.nodes.reduce((a, r) => a + r.stargazerCount, 0)],
+    ['Followers', u.followers.totalCount],
+  ];
+  const doc = new Doc(430, 216, `GitHub stats: ${items.map(([k, v]) => `${k} ${fmt(v)}`).join(', ')}`);
+  doc.style(`.in{animation:rise .7s ease-out backwards}${RISE}`);
+  doc.add(card(430, 216), doc.text('GitHub in numbers', 24, 36, { font: 'b7', size: 19 }));
+  items.forEach(([k, v], i) => {
+    const x = 24 + (i % 3) * 134, y = 102 + Math.floor(i / 3) * 78;
+    const number = extrude(doc.text(fmt(v), x, y, { font: 'b7', size: 38, fill: 'inherit' }), { depth: 6, dx: .55, dy: .55 });
+    doc.add(`<g class="in" style="animation-delay:${f2(.1 + i * .1)}s">${number}${doc.text(k, x, y + 24, { size: 14, fill: C.dim })}</g>`);
+  });
+  save('stats', doc);
 }
-const sum = [...bytes.values()].reduce((a, b) => a + b.size, 0) || 1;
-const top = [...bytes.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 6);
-let x = 24;
-const barW = 382;
-const segs = top.map(([name, v], i) => {
-  const w = Math.max(2, (v.size / sum) * barW);
-  const s = `<rect x="${x.toFixed(1)}" y="48" width="${w.toFixed(1)}" height="12" fill="${v.color}" class="in" style="animation-delay:${0.2 + i * 0.1}s"/>`;
-  x += w; return s;
-}).join('\n  ');
-const legend = top.map(([name, v], i) => {
-  const lx = 24 + (i % 2) * 200, ly = 92 + Math.floor(i / 2) * 30;
-  const pct = (v.size / sum * 100).toFixed(1);
-  return `<g class="in" style="animation-delay:${0.6 + i * 0.1}s">
-    <circle cx="${lx + 6}" cy="${ly - 4}" r="6" fill="${v.color}"/>
-    <text x="${lx + 20}" y="${ly}" class="t" font-size="13" fill="#e6f6f7">${esc(name)}</text>
-    <text x="${lx + 176}" y="${ly}" text-anchor="end" class="m" font-size="12" fill="#8fb9bc">${pct}%</text></g>`;
-}).join('\n  ');
 
-const langs = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 190" width="430" height="190" role="img" aria-label="Top languages: ${top.map(([n]) => esc(n)).join(', ')}">
-  <style>${style}</style>
-  <defs><clipPath id="bar"><rect x="24" y="48" width="${barW}" height="12" rx="6"/></clipPath></defs>
-  <rect x=".5" y=".5" width="429" height="189" rx="16" fill="#05090b" stroke="#33ccd7" stroke-opacity=".3"/>
-  <text x="24" y="30" class="m" font-size="11" fill="#33ccd7" letter-spacing="2">TOP LANGUAGES · PUBLIC REPOS</text>
-  <rect x="24" y="48" width="${barW}" height="12" rx="6" fill="#ffffff" fill-opacity=".07"/>
-  <g clip-path="url(#bar)">
-  ${segs}
-  </g>
-  ${legend}
-</svg>
-`;
+// ---- languages card: share of code as solid bars ----
+const bytes = new Map();
+for (const r of u.repositories.nodes) for (const e of r.languages.edges) bytes.set(e.node.name, (bytes.get(e.node.name) || 0) + e.size);
+const sum = [...bytes.values()].reduce((a, b) => a + b, 0) || 1;
+const top = [...bytes.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name, size]) => [name, size / sum]);
+{
+  const pct = v => (v * 100).toFixed(1) + '%';
+  const doc = new Doc(430, 216, `Top languages in public repos: ${top.map(([n, v]) => `${n} ${pct(v)}`).join(', ')}`);
+  doc.style(`.in{animation:rise .7s ease-out backwards}${RISE}`);
+  doc.add(card(430, 216), doc.text('Top languages', 24, 36, { font: 'b7', size: 19 }), doc.text('public repos', 406, 36, { size: 14, fill: C.dim, anchor: 'end' }));
+  const X = 128, W = 208, H = 10, D = 6;
+  const bar = (y, w, k) => poly([[X, y], [X + D, y - D], [X + w + D, y - D], [X + w, y]], `fill="${k.top}"`) + poly([[X + w, y], [X + w + D, y - D], [X + w + D, y - D + H], [X + w, y + H]], `fill="${k.side}"`) + poly([[X, y], [X + w, y], [X + w, y + H], [X, y + H]], `fill="${k.front}"`);
+  top.forEach(([name, share], i) => {
+    const y = 66 + i * 25;
+    // Unknown letters in a language name (none so far) fall back to a dash instead of failing the run.
+    const safe = [...name].map(ch => /[\x20-\x7e]/.test(ch) ? ch : '-').join('');
+    doc.add(doc.text(safe, 24, y + 9, { size: 15, fill: '#e2eef0' }), bar(y, W, { top: '#0c181a', side: '#050a0b', front: '#081113' }),
+      `<g class="in" style="animation-delay:${f2(.1 + i * .1)}s">${bar(y, Math.max(2, share / top[0][1] * W), { top: C.top, side: C.side, front: C.front })}</g>`,
+      doc.text(pct(share), 406, y + 9, { font: 'm5', size: 13.5, fill: C.ink, anchor: 'end' }));
+  });
+  save('langs', doc);
+}
 
+// ---- skyline: every day of the last year as a tower, with a rover on patrol ----
+const weeks = c.contributionCalendar.weeks;
+const days = weeks.flatMap(w => w.contributionDays);
+const total = c.contributionCalendar.totalContributions;
+let longest = 0, run = 0;
+for (const d of days) { run = d.contributionCount ? run + 1 : 0; longest = Math.max(longest, run); }
+// A day still in progress does not break the streak.
+let current = 0;
+for (let i = days.length - 1 - (days.at(-1).contributionCount ? 0 : 1); i >= 0 && days[i].contributionCount; i--) current++;
+const best = days.reduce((a, d) => d.contributionCount > a.contributionCount ? d : a);
+{
+  const W = 880, H = 404, N = weeks.length, TALL = 6.4;
+  const doc = new Doc(W, H, `Contribution skyline, last 12 months: ${plural(total, 'contribution')}. Current streak ${plural(current, 'day')}, longest ${plural(longest, 'day')}. Best day ${date(best.date)} with ${fmt(best.contributionCount)}.`);
+  const cam = camera({ yaw: -18, pitch: 34, scale: 15, ox: 27, oy: 246 }), { P } = cam;
+  const height = n => .35 + Math.sqrt(n / Math.max(1, best.contributionCount)) * TALL;
+  const tone = t => ({ top: mix('#2a97a1', '#e6fdff', t), front: mix('#0f4a51', '#4fc3cd', t), side: mix('#082a2f', '#1c7780', t) });
+  doc.style(`.in{animation:rise .8s ease-out backwards}@keyframes rise{from{opacity:0;transform:translateY(26px)}}`,
+    `.beam{animation:beam 2.4s ease-in-out infinite}@keyframes beam{50%{stroke-opacity:.15}}`);
+  doc.add(card(W, H), cam.box(-.4, -.4, -.5, N + .7, 10.7, .5, { top: '#04090a', front: '#071213', side: '#050c0d', attrs: ` stroke="${C.cyan}" stroke-opacity=".25" stroke-width=".8"` }));
 
-// ---- activity card (replaces github-readme-activity-graph, down since Dec 2026) ----
-const days = c.contributionCalendar.weeks.flatMap(w => w.contributionDays).slice(-31);
-const maxC = Math.max(1, ...days.map(d => d.contributionCount));
-const AW = 880, AH = 220, L = 48, R = 24, T = 56, B = 44;
-const px = i => L + i * (AW - L - R) / (days.length - 1);
-const py = v => T + (1 - v / maxC) * (AH - T - B);
-const pts = days.map((d, i) => [px(i), py(d.contributionCount)]);
-const line = pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a.toFixed(1)} ${b.toFixed(1)}`).join(' ');
-const area = `${line} L${px(days.length - 1).toFixed(1)} ${AH - B} L${L} ${AH - B} Z`;
-const month = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const last30 = days.slice(-30).reduce((a, d) => a + d.contributionCount, 0);
-const active = days.filter(d => d.contributionCount > 0).length;
-const grid = [0, 0.5, 1].map(f => {
-  const y = (T + (1 - f) * (AH - T - B)).toFixed(1);
-  return `<line x1="${L}" y1="${y}" x2="${AW - R}" y2="${y}" stroke="#ffffff" stroke-opacity=".06"/>
-  <text x="${L - 10}" y="${(+y + 4).toFixed(1)}" text-anchor="end" class="m" font-size="10" fill="#8aa6a9">${Math.round(maxC * f)}</text>`;
-}).join('\n  ');
-const ticks = [0, 10, 20, 30].map(i => `<text x="${px(i).toFixed(1)}" y="${AH - B + 20}" text-anchor="middle" class="m" font-size="10" fill="#8aa6a9">${month(days[i].date)}</text>`).join('\n  ');
-const dots = pts.map(([a, b], i) => days[i].contributionCount ? `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="3" fill="#e6f6f7" class="in" style="animation-delay:${(0.8 + i * 0.03).toFixed(2)}s"/>` : '').join('');
-const activity = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${AW} ${AH}" width="${AW}" height="${AH}" role="img" aria-label="Contribution activity, last 31 days: ${last30} contributions in 30 days">
-  <style>${style}
-    .draw { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw 2.2s ease-out .2s forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0 } }
-  </style>
-  <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33ccd7" stop-opacity=".35"/><stop offset="1" stop-color="#33ccd7" stop-opacity="0"/></linearGradient></defs>
-  <rect x=".5" y=".5" width="${AW - 1}" height="${AH - 1}" rx="16" fill="#05090b" stroke="#33ccd7" stroke-opacity=".3"/>
-  <text x="24" y="30" class="m" font-size="11" fill="#33ccd7" letter-spacing="2">CONTRIBUTION ACTIVITY · LAST 31 DAYS</text>
-  <text x="${AW - 24}" y="30" text-anchor="end" class="m" font-size="11" fill="#8fb9bc">${last30} in 30 days · ${active} active days</text>
-  ${grid}
-  <path d="${area}" fill="url(#fill)" class="in" style="animation-delay:.6s"/>
-  <path d="${line}" fill="none" stroke="#33ccd7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="draw"/>
-  ${dots}
-  ${ticks}
-</svg>
-`;
+  const weekday = d => new Date(d.date + 'T00:00:00Z').getUTCDay(), S = .8;
+  const tile = (x, y) => `M${[P(x, y), P(x + S, y), P(x + S, y + S), P(x, y + S)].map(q => q.map(f1).join(' ')).join('L')}Z`;
+  doc.add(`<path d="${weeks.flatMap((w, x) => w.contributionDays.map(d => tile(x, weekday(d)))).join('')}" fill="#0d1d20"/>`);
+  // Painter's order: the last week is the farthest from the camera.
+  for (let x = N - 1; x >= 0; x--) {
+    const towers = weeks[x].contributionDays.filter(d => d.contributionCount).map(d => cam.box(x, weekday(d), 0, S, S, height(d.contributionCount), tone(Math.sqrt(d.contributionCount / best.contributionCount)))).join('');
+    if (towers) doc.add(`<g class="in" style="animation-delay:${f2(x * .022)}s">${towers}</g>`);
+  }
 
-writeFileSync('assets/stats.svg', stats);
-writeFileSync('assets/activity.svg', activity);
-writeFileSync('assets/langs.svg', langs);
-console.log(`stats: ${total} contributions, ${u.repositories.totalCount} repos; langs: ${top.map(([n]) => n).join(', ')}`);
+  // Beacon over today, tall enough to clear every tower around it, and a label on the best day.
+  const last = days.at(-1), roof = (d, x) => P(x + S / 2, weekday(d) + S / 2, d.contributionCount ? height(d.contributionCount) : 0);
+  const today = roof(last, N - 1), clear = Math.min(...weeks.slice(-4).flatMap((w, i) => w.contributionDays.map(d => roof(d, N - 4 + i)[1])), today[1]) - 20;
+  doc.add(`<path class="beam" d="M${f1(today[0])} ${f1(today[1])}V${f1(clear)}" stroke="${C.ink}" stroke-width="1.5"/>`, doc.text('today', Math.min(today[0], W - 40), clear - 7, { size: 13.5, anchor: 'middle' }));
+  const bx = weeks.findIndex(w => w.contributionDays.includes(best)), peak = roof(best, bx);
+  if (best.contributionCount && bx < N - 5) doc.add(doc.text(fmt(best.contributionCount), peak[0], peak[1] - 9, { font: 'b7', size: 14, anchor: 'middle' }));
+
+  // Months, painted on the ground in front of the towers.
+  let shown = -9;
+  weeks.forEach((w, x) => {
+    const first = w.contributionDays.find(d => d.date.endsWith('-01'));
+    if (!first || x - shown < 3 || x > N - 3) return;
+    shown = x;
+    doc.add(`<g transform="${cam.floor(x, 9.95, 0, 1 / 15)}">${doc.text(date(first.date).slice(0, 3), 0, 0, { size: 18, fill: C.dim })}</g>`);
+  });
+
+  // Rover: boxes in the same world, driving along the near edge.
+  const k = .27, part = (x, y, z, w, d, h, colors) => cam.box(x * k, 7.2 + y * k, z * k, w * k, d * k, h * k, colors);
+  const dark = { top: '#3b5054', front: '#22343a', side: '#141f22' }, white = { top: '#ffffff', front: '#c3d5d8', side: '#80979b' }, glass = { top: C.top, front: C.deep, side: C.front };
+  const wheels = y => [8, 4, 0].map(x => part(x, y, 0, 2.6, 1, 2.6, dark)).join('');
+  const rover = wheels(0) + part(8.2, 1.4, 4.6, .8, .8, 4.2, white) + part(7.4, .8, 8.6, 2.6, 2, 1.5, white) + part(9.3, 2.6, 9, .5, .25, .7, glass) + part(.2, 1, 2.2, 10, 4, 2.4, white) + part(-1.6, 2, 3.4, 1.8, 2, 2, dark) + part(1.4, 1.8, 4.6, 4.6, 2.4, .5, glass) + wheels(5);
+  const [ax, ay] = P(0, 0), [zx, zy] = P(N - 4, 0), go = t => `translate(${f1((zx - ax) * t)}px,${f1((zy - ay) * t)}px)`;
+  doc.style(`.rover{animation:drive 38s linear infinite}@keyframes drive{0%{transform:${go(0)};opacity:0}2%{opacity:1}98%{opacity:1}100%{transform:${go(1)};opacity:0}}`);
+  doc.add(`<g class="rover">${rover}</g>`);
+
+  doc.add(extrude(doc.text(fmt(total), 24, 66, { font: 'b7', size: 54, fill: 'inherit' }), { depth: 8, dx: .6, dy: .6 }),
+    doc.text('contributions in the last 12 months', 26, 96, { size: 16, fill: '#d5e3e5' }),
+    doc.text('Tower height follows a square-root scale', 26, 117, { size: 13, fill: C.dim }));
+  [[fmt(current), 'Current streak', 'days'], [fmt(longest), 'Longest streak', 'days'], [fmt(best.contributionCount), 'Best day', date(best.date)]].forEach(([n, label, unit], i) => {
+    const x = 548 + i * 112;
+    doc.add(doc.text(n, x, 350, { font: 'b7', size: 30 }), doc.text(unit, x + doc.width(n, { font: 'b7', size: 30 }) + 6, 350, { size: 14, fill: C.dim }), doc.text(label, x, 374, { size: 14, fill: C.dim }));
+  });
+  save('skyline', doc);
+}
+
+console.log(`stats: ${total} contributions, ${u.repositories.totalCount} repos; streak ${current}/${longest}; langs: ${top.map(([n]) => n).join(', ')}`);

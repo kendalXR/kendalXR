@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/scripts/**", "theme/lib.mjs", "theme/data.json"]
 
 permissions:
   contents: write
@@ -25,5 +28,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg assets/langs.svg assets/activity.svg
-          git diff --cached --quiet || (git commit -m "chore: refresh profile stats" && git push)
+          git add assets/stats.svg assets/langs.svg assets/skyline.svg
+          git diff --cached --quiet || (git commit -m "chore: refresh profile stats" && git pull --rebase && git push)
