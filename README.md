@@ -85,7 +85,7 @@ The right hour to apply pre-planting desiccant, using real data from the Viru Vi
 
 <a href="https://kendalxr.github.io"><img src="assets/btn-web.svg" height="48" alt="Website"></a>
 <a href="https://linkedin.com/in/danielvr-dev"><img src="assets/btn-linkedin.svg" height="48" alt="LinkedIn"></a>
-<a href="https://instagram.com/kendalxr.dev"><img src="assets/btn-instagram.svg" height="48" alt="Instagram"></a>
+<a href="https://instagram.com/kendal.xr"><img src="assets/btn-instagram.svg" height="48" alt="Instagram"></a>
 <a href="https://www.tiktok.com/@kendalxr.dev"><img src="assets/btn-tiktok.svg" height="48" alt="TikTok"></a>
 <a href="https://youtu.be/HYLDNIek2nM"><img src="assets/btn-youtube.svg" height="48" alt="Demo reel"></a>
 
